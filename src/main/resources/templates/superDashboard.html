@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Super Admin Dashboard - Quiz Website</title>
+    <style>
+        body { font-family: Arial; background: #e9ecef; margin: 0; }
+		.header {
+				    background: #007bff;
+				    color: white;
+				    padding: 15px 25px;
+				    display: flex;
+				    justify-content: space-between;
+				    align-items: center;
+				}
+
+				.nav {
+				    list-style: none;
+				    margin: 0;
+				    padding: 0;
+				    display: flex;
+				    gap: 20px;
+				}
+
+				.nav-link {
+				    color: white;
+				    text-decoration: none;
+				    font-weight: bold;
+				}
+
+				.nav-link:hover {
+				    text-decoration: underline;
+				}
+        .content { padding: 20px; text-align: center; }
+        a.logout { color: white; text-decoration: none; float: right; margin-right: 20px; }
+        button { padding: 10px 15px; margin: 10px; cursor: pointer; border-radius: 5px; border: none; background: #28a745; color: white; }
+		.profile-btn {
+		  background-color: #ffc107;
+		  color: #212529 !important;
+		  padding: 8px 18px;
+		  border-radius: 25px;
+		  font-weight: 600;
+		  text-decoration: none !important;
+		}
+
+		.profile-btn:hover {
+		  background-color: #e0a800;
+		}
+
+		.logout-btn {
+		  background-color: #dc3545;
+		  color: #fff !important;
+		  padding: 8px 18px;
+		  border-radius: 25px;
+		  font-weight: 600;
+		  text-decoration: none !important;
+		}
+
+		.logout-btn:hover {
+		  background-color: #c82333;
+		}
+
+		.add-btn {
+		  background-color: #28a745;
+		  color: #fff !important;
+		  padding: 8px 18px;
+		  border-radius: 25px;
+		  font-weight: 600;
+		  text-decoration: none !important;
+		}
+
+		.add-btn:hover {
+		  background-color: #218838;
+		}
+
+    </style>
+</head>
+<body>
+	<div class="header">
+		    <div class="logo">Admin Dashboard</div>
+
+		    <ul class="nav">
+				<li><a class="nav-link profile-btn" th:href="@{/superadmin/profile}">Profile</a></li>
+				<li><a class="nav-link logout-btn" th:href="@{/logout}">Logout</a></li>
+				<li><a class="nav-link add-btn" th:href="@{/superadmin/add/user}">Add User/Admins</a></li>
+
+		    </ul>
+		</div>
+
+<div class="content">
+    <h2>Welcome, <span th:text="${#authentication.name}">Super Admin</span></h2>
+    <p>Manage admins, users, and global settings for the Quiz Website.</p>
+	<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+    <div>
+        <button th:onclick="|window.location='@{/superadmin/mange-admins}'|">Manage Admins</button>
+        <button th:onclick="|window.location='@{/superadmin/mange-users}'|">Manage Users</button>
+        <button th:onclick="|window.location='@{/quiz/superadmin/manage}'|">Manage Quizzes</button>
+		<button th:onclick="|window.location='@{/question/superadmin/manage}'|">Manage Questions</button>
+		<button th:onclick="|window.location='@{/subjects/superadmin/manage}'|">Manage Subject</button>
+		<button th:onclick="|window.location='@{/quiz/superadmin/manage}'|">Manage FeedBacks</button>
+    </div>
+</div>
+</body>
+</html>

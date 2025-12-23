@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Update User</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+/* ==== Base Style ==== */
+body {
+  background: #f5f7fa;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ==== Header ==== */
+header {
+  background: #ffffff;
+  color: #008cff;
+  padding: 20px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ==== Container ==== */
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  border: 1px solid #e8e8e8;
+}
+
+/* ==== Form ==== */
+label {
+  font-weight: 600;
+  margin-top: 15px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+input:focus {
+  border: 1px solid #008cff;
+  box-shadow: 0 0 8px rgba(0,136,255,0.4);
+  outline: none;
+}
+
+/* ==== Update Button ==== */
+.btn-update {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 25px;
+  background-color: #17a2b8;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-update:hover {
+  background-color: #138496;
+  box-shadow: 0 0 8px #8be7ff;
+  transform: scale(1.02);
+}
+
+/* ==== Back Button ==== */
+.back-btn {
+  background: #e9ecef;
+  color: #333;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 15px;
+}
+
+.back-btn:hover {
+  background: #d6d6d6;
+  transform: translateY(-2px);
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>Update User</header>
+
+<a th:href="@{/superadmin/mange-users}">
+  <button class="back-btn">← Back</button>
+</a>
+
+<div class="container">
+
+  <form th:action="@{/superadmin/update-user}" th:object="${user}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Name</label>
+    <input type="text" th:field="*{name}" placeholder="Enter full name" required />
+
+   
+
+    <button type="submit" class="btn-update">
+      <i class="bi bi-pencil-square"></i> Update User
+    </button>
+
+  </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+        }
+        .result-container {
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        .score-box {
+            text-align: center;
+            padding: 20px;
+            background: #0066ff;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .message-box {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .excellent {
+            color: green;
+        }
+        .good {
+            color: #e6b800;
+        }
+        .poor {
+            color: red;
+        }
+        .question-block {
+            background: #f9fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            border-left: 5px solid #007bff;
+        }
+        .correct { color: #0a910a; font-weight: bold; }
+        .wrong { color: red; font-weight: bold; }
+		.back-btn {
+		    position: fixed;
+		    top: 15px;
+		    left: 15px;
+		    z-index: 1000;
+
+		    padding: 8px 16px;
+		    background-color: #0066ff;
+		    color: white;
+		    text-decoration: none;
+		    font-size: 14px;
+		    font-weight: bold;
+
+		    border-radius: 6px;
+		    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+
+		    transition: background-color 0.3s, transform 0.2s;
+		}
+
+		.back-btn:hover {
+		    background-color: #004bb5;
+		    transform: translateY(-2px);
+		}
+
+    </style>
+</head>
+
+<body>
+
+<div class="result-container">
+	<a th:href="@{/user/home}" class="back-btn">← Home</a>
+
+    <!-- Show score -->
+    <div class="score-box">
+        <h2>Quiz Result</h2>
+        <h3>Your Score: <span id="score" th:text="${score}"></span> / 
+            <span id="total" th:text="${total}"></span>
+        </h3>
+
+        <!-- Dynamic JS message -->
+        <div id="message" class="message-box"></div>
+    </div>
+
+    <!-- Review Questions -->
+    <div th:each="res : ${resultList}">
+        <div class="question-block">
+            <h4 th:text="${res.question}"></h4>
+
+            <p>Your Answer: 
+                <span th:text="${res.userAnswer}" 
+                      th:classappend="${res.isCorrect} ? 'correct' : 'wrong'"></span>
+            </p>
+
+            <p>Correct Answer: <span class="correct" th:text="${res.correctAnswer}"></span></p>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    const score = parseInt(document.getElementById("score").innerText);
+    const total = parseInt(document.getElementById("total").innerText);
+
+    const percentage = (score / total) * 100;
+
+    const msgBox = document.getElementById("message");
+
+    if (percentage >= 80) {
+        msgBox.textContent = "Excellent! Great job 🎉";
+        msgBox.classList.add("excellent");
+    }
+    else if (percentage >= 50) {
+        msgBox.textContent = "Good Work! Keep Improving 👍";
+        msgBox.classList.add("good");
+    }
+    else {
+        msgBox.textContent = "Don't worry! Try Again! 💪";
+        msgBox.classList.add("poor");
+    }
+</script>
+
+</body>
+</html>

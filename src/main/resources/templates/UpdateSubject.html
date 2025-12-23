@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Subject</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 450px;
+            background: white;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #333;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Update Subject</h2>
+
+    <form th:action="@{'/subjects/admin/update/' + ${subject.id}}" th:object="${subject}" method="post">
+
+        <!-- sends ID -->
+        <input type="hidden" th:field="*{id}">
+
+        <label>Subject Name</label>
+        <input type="text" th:field="*{subjectname}" placeholder="Enter Subject Name" required>
+
+        <label>Description</label>
+        <textarea th:field="*{description}" rows="4" placeholder="Enter Description"></textarea>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <a class="back-link" th:href="@{/subjects/admin/manage}">← Back to Manage Subjects</a>
+</div>
+
+</body>
+</html>

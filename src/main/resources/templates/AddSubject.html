@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Subject</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fa;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        header {
+            background: #ffffff;
+            color: #008cff;
+            padding: 18px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            border-bottom: 1px solid #e5e5e5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 6px;
+            background: #ffffff;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        textarea {
+            resize: none;
+            height: 110px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #00a8ff;
+            box-shadow: 0 0 6px #00a8ff;
+            outline: none;
+        }
+
+        .submit-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #0d6efd;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #0a58ca;
+            transform: scale(1.03);
+        }
+
+        .back-btn {
+            margin: 15px;
+            background: #e9ecef;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            color: #333;
+        }
+
+        .back-btn:hover {
+            background: #d6d6d6;
+            transform: translateY(-2px);
+        }
+
+        .msg {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Add Subject</header>
+
+<a th:href="@{/subjects/admin/manage}">
+    <button type="button" class="back-btn">← Back</button>
+</a>
+
+<div class="container">
+
+    <p class="msg" th:text="${msg}"></p>
+
+    <form th:action="@{/subjects/admin/add}" method="post">
+
+        <label>Subject Name</label>
+        <input type="text" name="subjectname" placeholder="Enter subject name" required>
+
+        <label>Description</label>
+        <textarea name="description" placeholder="Enter subject description" required></textarea>
+
+        <button type="submit" class="submit-btn">
+            <i class="bi bi-plus-circle"></i> Add Subject
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>

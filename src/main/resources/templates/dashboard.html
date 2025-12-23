@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard - Quiz Website</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; margin: 0; }
+		.header {
+		    background: #007bff;
+		    color: white;
+		    padding: 15px 25px;
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+		}
+
+		.nav {
+		    list-style: none;
+		    margin: 0;
+		    padding: 0;
+		    display: flex;
+		    gap: 20px;
+		}
+
+		.nav-link {
+		    color: white;
+		    text-decoration: none;
+		    font-weight: bold;
+		}
+
+		.nav-link:hover {
+		    text-decoration: underline;
+		}
+
+        .content { padding: 20px; text-align: center; }
+        button {
+            padding: 10px 15px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+        }
+		
+        button:hover {
+            background: #0056b3;
+        }
+		.profile-btn {
+		  background-color: #ffc107;
+		  color: #212529 !important;
+		  padding: 8px 18px;
+		  border-radius: 25px;
+		  font-weight: 600;
+		  text-decoration: none !important;
+		}
+
+		.profile-btn:hover {
+		  background-color: #e0a800;
+		}
+
+		.logout-btn {
+		  background-color: #dc3545;
+		  color: #fff !important;
+		  padding: 8px 18px;
+		  border-radius: 25px;
+		  font-weight: 600;
+		  text-decoration: none !important;
+		}
+
+		.logout-btn:hover {
+		  background-color: #c82333;
+		}
+
+    </style>
+</head>
+<body>
+	
+
+	<div class="header">
+	    <div class="logo">Admin Dashboard</div>
+
+	    <ul class="nav">
+	       
+			<li><a class="nav-link profile-btn" th:href="@{/admin/profile}">Profile</a></li>
+			<li><a class="nav-link logout-btn" th:href="@{/logout}">Logout</a></li>
+
+	    </ul>
+	</div>
+
+
+<div class="content">
+    <h2>Welcome, <span th:text="${admin.name}">Admin</span></h2>
+    <p>Manage  quizzes, subjects, questions and other administrative tasks here.</p>
+
+    <div>
+       
+        <button th:onclick="|window.location='@{/quiz/admin/manage}'|">Manage Quizzes</button>
+
+        <!-- NEW BUTTONS -->
+        <button th:onclick="|window.location='@{/subjects/admin/manage}'|">Manage Subjects</button>
+        <button th:onclick="|window.location='@{/question/admin/manage}'|">Manage Questions</button>
+    </div>
+</div>
+
+</body>
+</html>

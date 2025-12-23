@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Quiz Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background: #eef2f7; padding: 20px; }
+        .card {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+        h3 { text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <h3>Your Previous Quiz Results</h3>
+
+    <!-- USER INFORMATION -->
+    <div class="mb-4">
+        <h5>User Details</h5>
+        <p><strong>UserName/Email:</strong> <span th:text="${user_info.username}"></span></p>
+		<p><strong>Name:</strong> <span th:text="${user_info.name}"></span></p>
+        <p><strong>User ID:</strong> <span th:text="${user_info.id}"></span></p>
+    </div>
+
+    <!-- QUIZ RESULTS TABLE -->
+    <h5>Your Quiz Attempts</h5>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Quiz Name</th>
+                    <th>Score</th>
+                    <th>Total Questions</th>
+                   
+                    
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="q, iter : ${quiz_info}">
+                    <td th:text="${iter.index + 1}"></td>
+                    <td th:text="${q.quizname}"></td>
+                    <td th:text="${q.score}"></td>
+                    <td th:text="${q.totalQuestion}"></td>
+                    
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a th:href="@{/user/home}" class="btn btn-primary mt-3">Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Question</title>
+
+    <style>
+        body { font-family: Arial; background: #eef2f7; padding: 20px; }
+        .container { width: 450px; background: white; margin: 40px auto; padding: 25px;
+                     border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; }
+        label { font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 10px; margin-bottom: 15px;
+                                  border-radius: 5px; border: 1px solid #ccc; }
+        button { width: 100%; padding: 10px; background: #0275d8; color: white;
+                 border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Update Question</h2>
+
+    <form th:action="@{/question/admin/update}" th:object="${question}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Question</label>
+        <textarea th:field="*{questionname}" required></textarea>
+
+        <label>Option A</label>
+        <input type="text" th:field="*{optionA}" required>
+
+        <label>Option B</label>
+        <input type="text" th:field="*{optionB}" required>
+
+        <label>Option C</label>
+        <input type="text" th:field="*{optionC}" required>
+
+        <label>Option D</label>
+        <input type="text" th:field="*{optionD}" required>
+
+        <label>Correct Answer</label>
+        <input type="text" th:field="*{correctAns}" required>
+
+        <label>Select Subject</label>
+        <select name="subjectId" required>
+            <option th:each="s : ${topicList}" th:value="${s.id}"
+                    th:selected="${s.id == question.subject.id}"
+                    th:text="${s.subjectname}">
+            </option>
+        </select>
+
+        <button type="submit">Update Question</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
